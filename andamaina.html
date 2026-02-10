@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Choose Your Valentine, Baby</title>
+
+<style>
+    body {
+        margin: 0;
+        background: radial-gradient(circle at top, #00b31d, #008f15);
+        font-family: "Arial", sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .character-wrapper {
+        position: absolute;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .character {
+        width: 140px;
+        transition: transform 0.3s ease, opacity 0.5s ease;
+    }
+
+    .character-wrapper:hover .character {
+        transform: scale(1.1);
+    }
+
+    .caption {
+        margin-top: 6px;
+        font-size: 0.95rem;
+        color: #eaffea;
+        opacity: 0.9;
+    }
+
+    .hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .message {
+        position: fixed;
+        bottom: 30px;
+        width: 100%;
+        text-align: center;
+        font-size: 1.6rem;
+        color: #eaffea;
+        display: none;
+    }
+
+    .final {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 143, 21, 0.95);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .final img {
+        width: 240px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .final h1 {
+        color: #eaffea;
+        font-size: 2.3rem;
+        line-height: 1.3;
+    }
+
+    .intro {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle, #00b31d, #008f15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+        cursor: pointer;
+        pointer-events: all;    
+    }
+
+    .intro-content {
+        text-align: center;
+        color: #eaffea;
+        animation: fadePulse 2s infinite;
+        }
+
+    .intro h1 {
+        font-size: 2.6rem;
+        margin-bottom: 10px;
+        }
+
+    .intro p {
+        font-size: 1rem;
+        opacity: 0.8;
+        }
+
+    @keyframes fadePulse {
+        0% { opacity: 0.6; }
+        50% { opacity: 1; }
+        100% { opacity: 0.6; }
+        }
+
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" onclick="enterSite()">
+    <div class="intro-content">
+        <h1>This page is just for you</h1>
+        <p>(tap anywhere)</p>
+    </div>
+</div>
+    
+<!-- BACKGROUND MUSIC -->
+<audio id="bg-music" loop>
+    <source src="cant_take_my_eyes_off_of_you.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- CHARACTER 1 -->
+<div class="character-wrapper" style="top: 15%; left: 20%;" onclick="reject(this)">
+    <img src="zuko.jpeg" class="character">
+    <div class="caption">You COULD choose him... (click to choose)</div>
+</div>
+
+<!-- CHARACTER 2 -->
+<div class="character-wrapper" style="top: 55%; left: 15%;" onclick="reject(this)">
+    <img src="lorcan.jpeg" class="character">
+    <div class="caption">You COULD choose him... (click to choose)</div>
+</div>
+
+<!-- CHARACTER 3 -->
+<div class="character-wrapper" style="top: 30%; left: 65%;" onclick="reject(this)">
+    <img src="maxon.jpeg" class="character">
+    <div class="caption">OR...maybe HIM?</div>
+</div>
+
+<!-- FINAL CHOICE (HEHE) -->
+<div class="character-wrapper" style="top: 55%; left: 60%;" onclick="finalChoice()">
+    <img src="hiccup.jpeg" class="character">
+    <div class="caption">How about him? 🤔</div>
+</div>
+
+</div>
+
+<div class="message" id="msg">Good choices...one last one:</div>
+
+<div class="final" id="final">
+    <img src="us.jpg">
+    <h1>Will you choose us though?<br>And let me be your Valentine? 💚</h1>
+</div>
+
+<script>
+    let musicStarted = false;
+
+function startMusic() {
+    if (!musicStarted) {
+        document.getElementById("bg-music").play();
+        musicStarted = true;
+    }
+}
+
+function reject(el) {
+    startMusic();
+    el.classList.add("hidden");
+
+    const msg = document.getElementById("msg");
+    msg.style.display = "block";
+    setTimeout(() => msg.style.display = "none", 1500);
+}
+
+function finalChoice() {
+    startMusic();
+    document.getElementById("final").style.display = "flex";
+}
+
+function enterSite() {
+    startMusic();
+    const intro = document.getElementById("intro");
+    intro.style.opacity = "0";
+    intro.style.transition = "opacity 0.8s ease";
+
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 800);
+}
+
+</script>
+
+</body>
+
+
+
+</html>
